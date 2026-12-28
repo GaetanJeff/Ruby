@@ -4,7 +4,7 @@ module.exports = async (client, interaction, args) => {
 
     const status = interaction.options.getString('text');
 
-    if (status.length > 30) return client.errNormal({ error: "Your status cannot be longer than 30 characters", type: 'editreply' }, interaction);
+    if (status.length > 30) return client.errNormal({ error: "Ton statut ne peut pas dépasser 30 caractères.", type: 'editreply' }, interaction);
 
     Schema.findOne({ User: interaction.user.id }, async (err, data) => {
         if (data) {
@@ -12,9 +12,9 @@ module.exports = async (client, interaction, args) => {
             data.save();
 
             client.succNormal({
-                text: "Your status is set",
+                text: "Ton statut a été enregistré.",
                 fields: [{
-                    name: "😎┆Status",
+                    name: "😎┆Statut",
                     value: `\`\`\`${status}\`\`\``,
                     inline: true,
                 }],
@@ -22,7 +22,7 @@ module.exports = async (client, interaction, args) => {
             }, interaction);
         }
         else {
-            return client.errNormal({ error: "No profile found! Open a profile with createprofile", type:'editreply' }, interaction);
+            return client.errNormal({ error: "Aucun profil trouvé ! Crée d’abord ton profil avec /profile create.", type:'editreply' }, interaction);
         }
     })
 }

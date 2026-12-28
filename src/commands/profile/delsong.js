@@ -10,7 +10,7 @@ module.exports = async (client, interaction, args) => {
 
             if (data && data.Songs) {
                 if (!data.Songs.includes(song)) {
-                    return client.errNormal({ error: `That song doesn't exist in the database!`, type: 'editreply' }, interaction);
+                    return client.errNormal({ error: `Ce titre ne figure pas dans ton profil !`, type: 'editreply' }, interaction);
                 }
 
                 const filtered = data.Songs.filter((target) => target !== song);
@@ -20,9 +20,9 @@ module.exports = async (client, interaction, args) => {
                 });
             }
             client.succNormal({
-                text: "Removed your song",
+                text: "Le titre a été retiré de ton profil.",
                 fields: [{
-                    name: "🎶┆Song",
+                    name: "🎶┆Titre",
                     value: `\`\`\`${song}\`\`\``,
                     inline: true,
                 }],
@@ -30,7 +30,7 @@ module.exports = async (client, interaction, args) => {
             }, interaction);
         }
         else {
-            return client.errNormal({ error: "No profile found! Open a profile with createprofile", type:'editreply' }, interaction);
+            return client.errNormal({ error: "Aucun profil trouvé ! Crée d’abord ton profil avec /profile create.", type:'editreply' }, interaction);
         }
     })
 

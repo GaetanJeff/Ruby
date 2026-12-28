@@ -25,25 +25,27 @@ module.exports = async (client, interaction, args) => {
     }
 
     const flags = {
-        ActiveDeveloper: "👨‍💻・Active Developer",
-        BugHunterLevel1: "🐛・Discord Bug Hunter",
-        BugHunterLevel2: "🐛・Discord Bug Hunter",
-        CertifiedModerator: "👮‍♂️・Certified Moderator",
-        HypeSquadOnlineHouse1: "🏠・House Bravery Member",
-        HypeSquadOnlineHouse2: "🏠・House Brilliance Member",
-        HypeSquadOnlineHouse3: "🏠・House Balance Member",
-        HypeSquadEvents: "🏠・HypeSquad Events",
-        PremiumEarlySupporter: "👑・Early Supporter",
-        Partner: "👑・Partner",
-        Quarantined: "🔒・Quarantined", // Not sure if this is still a thing
-        Spammer: "🔒・Spammer", // Not sure if this one works
-        Staff: "👨‍💼・Discord Staff",
-        TeamPseudoUser: "👨‍💼・Discord Team",
-        VerifiedBot: "🤖・Verified Bot",
-        VerifiedDeveloper: "👨‍💻・(early)Verified Bot Developer",
+        ActiveDeveloper: "👨‍💻・Développeur actif",
+        BugHunterLevel1: "🐛・Chasseur de bugs Discord",
+        BugHunterLevel2: "🐛・Chasseur de bugs Discord",
+        CertifiedModerator: "👮‍♂️・Modérateur certifié",
+        HypeSquadOnlineHouse1: "🏠・Maison Bravoure",
+        HypeSquadOnlineHouse2: "🏠・Maison Brilliance",
+        HypeSquadOnlineHouse3: "🏠・Maison Équilibre",
+        HypeSquadEvents: "🏠・Événements HypeSquad",
+        PremiumEarlySupporter: "👑・Soutien historique",
+        Partner: "👑・Partenaire",
+        Quarantined: "🔒・Compte en quarantaine",
+        Spammer: "🔒・Spammeur",
+        Staff: "👨‍💼・Équipe Discord",
+        TeamPseudoUser: "👨‍💼・Équipe Discord",
+        VerifiedBot: "🤖・Bot vérifié",
+        VerifiedDeveloper: "👨‍💻・Développeur de bot vérifié",
     }
 
     const user = interaction.options.getUser('user') || interaction.user;
+    const genderLabels = { Male: 'Homme', Female: 'Femme', Other: 'Autre', Homme: 'Homme', Femme: 'Femme', Autre: 'Autre' };
+    const notSet = 'Non renseigné';
 
     Schema.findOne({ User: user.id }, async (err, data) => {
         if (data) {
@@ -64,16 +66,16 @@ module.exports = async (client, interaction, args) => {
             const userFlags = user.flags ? user.flags.toArray() : [];
 
             client.embed({
-                title: `${client.user.username}・Profile`,
+                title: `${client.user.username}・Profil`,
                 desc: '_____',
                 thumbnail: user.avatarURL({ dynamic: true }),
                 fields: [{
-                    name: "👤┆User",
+                    name: "👤┆Membre",
                     value: user.username,
                     inline: true
                 },
                 {
-                    name: "📘┆Discriminator",
+                    name: "📘┆Identifiant Discord",
                     value: user.discriminator,
                     inline: true
                 },
@@ -83,94 +85,94 @@ module.exports = async (client, interaction, args) => {
                     inline: true
                 },
                 {
-                    name: "👨‍👩‍👦┆Gender",
-                    value: `${data.Gender || 'Not set'}`,
+                    name: "👨‍👩‍👦┆Genre",
+                    value: `${genderLabels[data.Gender] || data.Gender || notSet}`,
                     inline: true
                 },
                 {
-                    name: "🔢┆Age",
-                    value: `${data.Age || 'Not set'}`,
+                    name: "🔢┆Âge",
+                    value: `${data.Age || notSet}`,
                     inline: true
                 },
                 {
-                    name: "🎂┆Birthday",
-                    value: `${data.Birthday || 'Not set'}`,
+                    name: "🎂┆Anniversaire",
+                    value: `${data.Birthday || notSet}`,
                     inline: true
                 },
                 {
-                    name: "🎨┆Favorite color",
-                    value: `${data.Color || 'Not set'}`,
+                    name: "🎨┆Couleur préférée",
+                    value: `${data.Color || notSet}`,
                     inline: true
                 },
                 {
-                    name: "🐶┆Favorite pets",
-                    value: `${data.Pets.join(', ') || 'Not set'}`,
+                    name: "🐶┆Animaux préférés",
+                    value: `${data.Pets.join(', ') || notSet}`,
                     inline: true
                 },
                 {
-                    name: "🍕┆Favorite food",
-                    value: `${data.Food.join(', ') || 'Not set'}`,
+                    name: "🍕┆Aliments préférés",
+                    value: `${data.Food.join(', ') || notSet}`,
                     inline: true
                 },
                 {
-                    name: "🎶┆Favorite songs",
-                    value: `${data.Songs.join(', ') || 'Not set'}`,
+                    name: "🎶┆Titres préférés",
+                    value: `${data.Songs.join(', ') || notSet}`,
                     inline: true
                 },
                 {
-                    name: "🎤┆Favorite artists",
-                    value: `${data.Artists.join(', ') || 'Not set'}`,
+                    name: "🎤┆Artistes préférés",
+                    value: `${data.Artists.join(', ') || notSet}`,
                     inline: true
                 },
                 {
-                    name: "🎬┆Favorite movies",
-                    value: `${data.Movies.join(', ') || 'Not set'}`,
+                    name: "🎬┆Films préférés",
+                    value: `${data.Movies.join(', ') || notSet}`,
                     inline: true
                 },
                 {
-                    name: "👨‍🎤┆Favorite actors",
-                    value: `${data.Actors.join(', ') || 'Not set'}`,
+                    name: "👨‍🎤┆Acteurs préférés",
+                    value: `${data.Actors.join(', ') || notSet}`,
                     inline: true
                 },
                 {
-                    name: "🏴┆Origin",
-                    value: `${data.Orgin || 'Not set'}`,
+                    name: "🏴┆Origine",
+                    value: `${data.Orgin || notSet}`,
                     inline: true
                 },
                 {
-                    name: "🎮┆Hobby's",
-                    value: `${data.Hobbys.join(', ') || 'Not set'}`,
+                    name: "🎮┆Loisirs",
+                    value: `${data.Hobbys.join(', ') || notSet}`,
                     inline: true
                 },
                 {
-                    name: "😛┆Status",
-                    value: `${data.Status || 'Not set'}`,
+                    name: "😛┆Statut",
+                    value: `${data.Status || notSet}`,
                     inline: true
                 },
                 {
-                    name: "📛┆Bot Badges",
-                    value: `${Badges.FLAGS ? Badges.FLAGS.map(flag => badgeFlags[flag]).join(' ') : 'None'}`,
+                    name: "📛┆Badges du bot",
+                    value: `${Badges.FLAGS ? Badges.FLAGS.map(flag => badgeFlags[flag]).join(' ') : 'Aucun'}`,
                     inline: true
                 },
                 {
-                    name: "🏷️┆Discord Badges",
-                    value: `${userFlags.length ? userFlags.map(flag => flags[flag]).join(', ') : 'None' || 'None'}`,
+                    name: "🏷️┆Badges Discord",
+                    value: `${userFlags.length ? userFlags.map(flag => flags[flag]).join(', ') : 'Aucun'}`,
                     inline: true
                 },
                 {
                     name: "💳┆Dcredits",
-                    value: `${credits || 'None'}`,
+                    value: `${credits || 'Aucun'}`,
                     inline: true
                 },
                 {
-                    name: "ℹ️┆About me",
-                    value: `${data.Aboutme || 'Not set'}`,
+                    name: "ℹ️┆Présentation",
+                    value: `${data.Aboutme || notSet}`,
                     inline: false
                 },], type: 'editreply'
             }, interaction);
         }
         else {
-            return client.errNormal({ error: "No profile found! Open a profile with /profile create", type:'editreply' }, interaction);
+            return client.errNormal({ error: "Aucun profil trouvé ! Crée d’abord ton profil avec /profile create.", type:'editreply' }, interaction);
         }
     })
 }

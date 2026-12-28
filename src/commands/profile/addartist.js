@@ -9,7 +9,7 @@ module.exports = async (client, interaction, args) => {
 
             if (data && data.Artists) {
                 if (data.Artists.includes(artist)) {
-                    return client.errNormal({ error: `That artist is already exists in your database!`, type: 'editreply' }, interaction);
+                    return client.errNormal({ error: `Cet artiste figure déjà dans ton profil !`, type: 'editreply' }, interaction);
                 }
                 data.Artists.push(artist);
                 data.save();
@@ -19,9 +19,9 @@ module.exports = async (client, interaction, args) => {
                 data.save();
             }
             client.succNormal({
-                text: "Added your artist",
+                text: "L’artiste a été ajouté à ton profil.",
                 fields: [{
-                    name: "🎤┆Artist",
+                    name: "🎤┆Artiste",
                     value: `\`\`\`${artist}\`\`\``,
                     inline: true,
                 }],
@@ -29,7 +29,7 @@ module.exports = async (client, interaction, args) => {
             }, interaction);
         }
         else {
-            return client.errNormal({ error: "No profile found! Open a profile with createprofile", type:'editreply' }, interaction);
+            return client.errNormal({ error: "Aucun profil trouvé ! Crée d’abord ton profil avec /profile create.", type:'editreply' }, interaction);
         }
     })
 
