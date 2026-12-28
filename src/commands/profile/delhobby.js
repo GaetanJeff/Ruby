@@ -10,7 +10,7 @@ module.exports = async (client, interaction, args) => {
 
             if (data && data.Hobbys) {
                 if (!data.Hobbys.includes(hobby)) {
-                    return client.errNormal({ error: `That hobby doesn't exist in the database!`, type: 'editreply' }, interaction);
+                    return client.errNormal({ error: `Ce loisir ne figure pas dans ton profil !`, type: 'editreply' }, interaction);
                 }
 
                 const filtered = data.Hobbys.filter((target) => target !== hobby);
@@ -20,9 +20,9 @@ module.exports = async (client, interaction, args) => {
                 });
             }
             client.succNormal({
-                text: "Removed your hobby",
+                text: "Le loisir a été retiré de ton profil.",
                 fields: [{
-                    name: "⚽┆Hobby",
+                    name: "⚽┆Loisir",
                     value: `\`\`\`${hobby}\`\`\``,
                     inline: true,
                 }],
@@ -30,7 +30,7 @@ module.exports = async (client, interaction, args) => {
             }, interaction);
         }
         else {
-            return client.errNormal({ error: "No profile found! Open a profile with createprofile", type:'editreply' }, interaction);
+            return client.errNormal({ error: "Aucun profil trouvé ! Crée d’abord ton profil avec /profile create.", type:'editreply' }, interaction);
         }
     })
 

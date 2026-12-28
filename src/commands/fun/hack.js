@@ -11,7 +11,7 @@ module.exports = async (client, interaction, args) => {
 
     const user = interaction.options.getUser('user');
 
-    if (!user) return client.errUsage({ usage: "hack [mention user]", type: 'editreply' }, interaction)
+    if (!user) return client.errUsage({ usage: "hack [membre à mentionner]", type: 'editreply' }, interaction)
 
     function wait(ms) {
         let start = new Date().getTime();
@@ -22,29 +22,29 @@ module.exports = async (client, interaction, args) => {
     }
 
     client.embed({
-        title: '💻・Hacking',
-        desc: `The hack on ${user} started...`,
+        title: '💻・Piratage fictif',
+        desc: `La simulation de piratage de ${user} commence…`,
         type: 'editreply'
     }, interaction).then(msg => {
 
         wait(140);
         client.embed({
-            title: '💻・Hacking',
-            desc: `Searching for user information..`,
+            title: '💻・Piratage fictif',
+            desc: `Recherche des informations du membre…`,
             type: 'edit',
         }, msg).then(i => {
 
             wait(133);
             client.embed({
-                title: '💻・Hacking',
-                desc: `Searching for IP address...`,
+                title: '💻・Piratage fictif',
+                desc: `Recherche de l’adresse IP…`,
                 type: 'edit',
             }, msg).then(i => {
 
                 wait(140);
                 client.embed({
-                    title: '💻・Hacking',
-                    desc: `The users ip address was found!`,
+                    title: '💻・Piratage fictif',
+                    desc: `Une fausse adresse IP a été trouvée !`,
                     fields: [
                         {
                             name: '🔗┆IP Adress',
@@ -57,15 +57,15 @@ module.exports = async (client, interaction, args) => {
 
                     wait(60);
                     client.embed({
-                        title: '💻・Hacking',
-                        desc: `Searching for Discord login...`,
+                        title: '💻・Piratage fictif',
+                        desc: `Recherche des identifiants Discord…`,
                         type: 'edit',
                     }, msg).then(i => {
 
                         wait(230);
                         client.embed({
-                            title: '💻・Hacking',
-                            desc: `The users discord login was found!`,
+                            title: '💻・Piratage fictif',
+                            desc: `De faux identifiants Discord ont été trouvés !`,
                             fields: [
                                 {
                                     name: '📨┆Email',
@@ -81,16 +81,16 @@ module.exports = async (client, interaction, args) => {
 
                             wait(200);
                             client.embed({
-                                title: '💻・Hacking',
-                                desc: `Search for Discord token...`,
+                                title: '💻・Piratage fictif',
+                                desc: `Recherche d’un jeton Discord…`,
                                 type: 'edit'
                             }, msg).then(i => {
 
                                 wait(200);
                                 fetch(`https://some-random-api.ml/bottoken?${user.id}`).then((res) => res.json()).catch({}).then(async (json) => {
                                     client.embed({
-                                        title: '💻・Hacking',
-                                        desc: `The users discord account token was found!`,
+                                        title: '💻・Piratage fictif',
+                                        desc: `Un faux jeton de compte Discord a été trouvé !`,
                                         fields: [
                                             {
                                                 name: '🔧┆Token',
@@ -103,13 +103,13 @@ module.exports = async (client, interaction, args) => {
 
                                         wait(140);
                                         client.embed({
-                                            title: '💻・Hacking',
-                                            desc: `Reporting account to Discord for breaking TOS...`,
+                                            title: '💻・Piratage fictif',
+                                            desc: `Signalement fictif du compte à Discord…`,
                                             type: 'edit',
                                         }, msg).then(i => {
 
                                             wait(180);
-                                            client.succNormal({ text: `${user} is succesfully hacked. All the user's information was send to your dm`, type: 'edit' }, msg);
+                                            client.succNormal({ text: `La simulation sur ${user} est terminée. Aucune donnée réelle n’a été récupérée.`, type: 'edit' }, msg);
                                             client.embed({
                                                 title: '😂・Pranked',
                                                 image: "https://media1.tenor.com/images/05006ed09075a0d6965383797c3cea00/tenor.gif?itemid=17987788",

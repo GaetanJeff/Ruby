@@ -16,20 +16,20 @@ module.exports = async (client, interaction, args) => {
                 data.save();
 
                 client.succNormal({ 
-                    text: `Word skipped successfully!`,
+                    text: `Le mot a bien été passé !`,
                     type: 'ephemeral'
                 }, interaction);
 
                 return client.embed({ 
-                    title: `💬・Guess the word`, 
-                    desc: `Put the letters in the right position! \n\n🔀 ${shuffled.toLowerCase()}`,
+                    title: `💬・Devine le mot`,
+                    desc: `Remets les lettres dans le bon ordre !\n\n🔀 ${shuffled.toLowerCase()}`,
                 }, interaction.channel)
             }
             catch { }
         }
         else {
             client.errNormal({
-                error: "You are not in the right channel!",
+                error: "Tu n’es pas dans le bon salon !",
                 type: 'editreply'
             }, interaction)
         }

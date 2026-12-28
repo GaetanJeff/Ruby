@@ -31,13 +31,13 @@ module.exports = async (client, interaction, args) => {
         const absoluteDays = Math.floor(time / (1000 * 60 * 60 * 24));
         const d = absoluteDays
             ? absoluteDays === 1
-                ? '1 day'
-                : `${absoluteDays} days`
+                ? '1 jour'
+                : `${absoluteDays} jours`
             : null;
         const h = absoluteHours
             ? absoluteHours === 1
-                ? '1 hour'
-                : `${absoluteHours} hours`
+                ? '1 heure'
+                : `${absoluteHours} heures`
             : null;
         const m = absoluteMinutes
             ? absoluteMinutes === 1
@@ -46,8 +46,8 @@ module.exports = async (client, interaction, args) => {
             : null;
         const s = absoluteSeconds
             ? absoluteSeconds === 1
-                ? '1 second'
-                : `${absoluteSeconds} seconds`
+                ? '1 seconde'
+                : `${absoluteSeconds} secondes`
             : null;
         const absoluteTime = [];
         if (d) absoluteTime.push(d);
@@ -146,11 +146,11 @@ module.exports = async (client, interaction, args) => {
     }
 
     await client.embed({
-        title: `🕹️・Trivia`,
+        title: `🕹️・Quiz`,
         fields: [
             {
                 name: `${decode(question.question)}`,
-                value: `You only have **${convertTime(60000)}** to guess the answer!\n\n${opt}`
+                value: `Tu as **${convertTime(60000)}** pour trouver la bonne réponse !\n\n${opt}`
             }
         ],
         components: [row],
@@ -214,8 +214,8 @@ module.exports = async (client, interaction, args) => {
                 const time = convertTime(Date.now() - gameCreatedAt);
 
                 await client.embed({
-                    title: `🕹️・Trivia`,
-                    desc: `GG, It was **${question.options[question.correct]}**. You gave the correct answer in **${time}**.`,
+                    title: `🕹️・Quiz`,
+                    desc: `Bien joué ! La bonne réponse était **${question.options[question.correct]}**. Tu as répondu en **${time}**.`,
                     components: [{ type: 1, components: [fbtn1, fbtn2, fbtn3, fbtn4] }],
                     type: 'editreply'
                 }, interaction)
@@ -306,8 +306,8 @@ module.exports = async (client, interaction, args) => {
                 }
 
                 await client.embed({
-                    title: `🕹️・Trivia`,
-                    desc: `Better luck next time! The correct answer was **${question.options[question.correct]}**.`,
+                    title: `🕹️・Quiz`,
+                    desc: `Ce sera pour la prochaine fois ! La bonne réponse était **${question.options[question.correct]}**.`,
                     components: [{ type: 1, components: [fbtn1, fbtn2, fbtn3, fbtn4] }],
                     type: 'editreply'
                 }, interaction)
@@ -356,8 +356,8 @@ module.exports = async (client, interaction, args) => {
                 }
 
                 client.embed({
-                    title: `🕹️・Trivia`,
-                    desc: `Better luck next time! The correct answer was **${question.options[question.correct]}**.`,
+                    title: `🕹️・Quiz`,
+                    desc: `Ce sera pour la prochaine fois ! La bonne réponse était **${question.options[question.correct]}**.`,
                     components: [{ type: 1, components: [fbtn1, fbtn2, fbtn3, fbtn4] }],
                     type: 'editreply'
                 }, interaction)

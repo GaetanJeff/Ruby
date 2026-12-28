@@ -13,12 +13,12 @@ module.exports = async (client, interaction, args) => {
     const user = interaction.options.getUser('user');
     let amount = interaction.options.getNumber('amount');
 
-    if (!user || !amount) return client.errUsage({ usage: "addmoney [user] [amount]", type: 'editreply' }, interaction);
+    if (!user || !amount) return client.errUsage({ usage: "removemoney [membre] [montant]", type: 'editreply' }, interaction);
 
-    if (isNaN(amount)) return client.errNormal({ error: "Enter a valid number!", type: 'editreply' }, interaction);
+    if (isNaN(amount)) return client.errNormal({ error: "Saisis un nombre valide !", type: 'editreply' }, interaction);
 
     if (user.bot) return client.errNormal({
-        error: "You cannot remove money from a bot!",
+        error: "Tu ne peux pas retirer de l’argent à un bot !",
         type: 'editreply'
     }, interaction);
 
@@ -29,15 +29,15 @@ module.exports = async (client, interaction, args) => {
             if (data) {
 
                 client.succNormal({
-                    text: `Removed money from a user!`,
+                    text: `L’argent a été retiré au membre.`,
                     fields: [
                         {
-                            name: `👤┆User`,
+                            name: `👤┆Membre`,
                             value: `<@!${user.id}>`,
                             inline: true
                         },
                         {
-                            name: `${client.emotes.economy.coins}┆Amount`,
+                            name: `${client.emotes.economy.coins}┆Montant`,
                             value: `$${amount}`,
                             inline: true
                         }
@@ -46,7 +46,7 @@ module.exports = async (client, interaction, args) => {
                 }, interaction);
             }
             else {
-                client.errNormal({ error: `This user doesn't have any money!`, type: 'editreply' }, interaction);
+                client.errNormal({ error: `Ce membre n’a pas d’argent !`, type: 'editreply' }, interaction);
             }
         }, 500)
     })

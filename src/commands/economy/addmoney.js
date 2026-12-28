@@ -13,12 +13,12 @@ module.exports = async (client, interaction, args) => {
     const user = interaction.options.getUser('user');
     let amount = interaction.options.getNumber('amount');
 
-    if (!user || !amount) return client.errUsage({ usage: "addmoney [user] [amount]", type: 'editreply' }, interaction);
+    if (!user || !amount) return client.errUsage({ usage: "addmoney [membre] [montant]", type: 'editreply' }, interaction);
 
-    if (isNaN(amount)) return client.errNormal({ error: "Enter a valid number!", type: 'editreply' }, interaction);
+    if (isNaN(amount)) return client.errNormal({ error: "Saisis un nombre valide !", type: 'editreply' }, interaction);
 
     if (user.bot) return client.errNormal({
-        error: "You cannot add money to a bot!",
+        error: "Tu ne peux pas ajouter d’argent à un bot !",
         type: 'editreply'
     }, interaction);
 
@@ -29,15 +29,15 @@ module.exports = async (client, interaction, args) => {
             if (data) {
 
                 client.succNormal({
-                    text: `Added money to a user!`,
+                    text: `De l’argent a été ajouté au membre.`,
                     fields: [
                         {
-                            name: `👤┆User`,
+                            name: `👤┆Membre`,
                             value: `<@!${user.id}>`,
                             inline: true
                         },
                         {
-                            name: `${client.emotes.economy.coins}┆Amount`,
+                            name: `${client.emotes.economy.coins}┆Montant`,
                             value: `$${amount}`,
                             inline: true
                         }
@@ -46,7 +46,7 @@ module.exports = async (client, interaction, args) => {
                 }, interaction);
             }
             else {
-                client.errNormal({ error: `This user doesn't have any money!`, type: 'editreply' }, interaction);
+                client.errNormal({ error: `Ce membre n’a pas d’argent !`, type: 'editreply' }, interaction);
             }
         }, 500)
     })

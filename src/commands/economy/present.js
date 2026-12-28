@@ -20,10 +20,10 @@ module.exports = async (client, interaction, args) => {
             let amount = Math.floor(Math.random() * 1000) + 1;
 
             client.succNormal({
-                text: `You've collected your present reward!`,
+                text: `Tu as récupéré ta récompense hebdomadaire !`,
                 fields: [
                     {
-                        name: `${client.emotes.economy.coins}┆Amount`,
+                        name: `${client.emotes.economy.coins}┆Montant`,
                         value: `$${amount}`,
                         inline: true
                     }

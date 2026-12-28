@@ -10,7 +10,7 @@ module.exports = async (client, interaction, args) => {
 
             if (data && data.Pets) {
                 if (!data.Pets.includes(pet)) {
-                    return client.errNormal({ error: `That pet doesn't exist in the database!`, type: 'editreply' }, interaction);
+                    return client.errNormal({ error: `Cet animal ne figure pas dans ton profil !`, type: 'editreply' }, interaction);
                 }
 
                 const filtered = data.Pets.filter((target) => target !== pet);
@@ -20,9 +20,9 @@ module.exports = async (client, interaction, args) => {
                 });
             }
             client.succNormal({
-                text: "Removed your pet",
+                text: "L’animal a été retiré de ton profil.",
                 fields: [{
-                    name: "🐶┆Pet",
+                    name: "🐶┆Animal",
                     value: `\`\`\`${pet}\`\`\``,
                     inline: true,
                 }],
@@ -30,7 +30,7 @@ module.exports = async (client, interaction, args) => {
             }, interaction);
         }
         else {
-            return client.errNormal({ error: "No profile found! Open a profile with createprofile", type:'editreply' }, interaction);
+            return client.errNormal({ error: "Aucun profil trouvé ! Crée d’abord ton profil avec /profile create.", type:'editreply' }, interaction);
         }
     })
 

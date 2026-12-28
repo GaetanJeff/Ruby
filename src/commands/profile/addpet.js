@@ -9,7 +9,7 @@ module.exports = async (client, interaction, args) => {
 
             if (data && data.Pets) {
                 if (data.Pets.includes(pet)) {
-                    return client.errNormal({ error: `That pet is already exists in your database!`, type: 'editreply' }, interaction);
+                    return client.errNormal({ error: `Cet animal figure déjà dans ton profil !`, type: 'editreply' }, interaction);
                 }
                 data.Pets.push(pet);
                 data.save();
@@ -19,9 +19,9 @@ module.exports = async (client, interaction, args) => {
                 data.save();
             }
             client.succNormal({
-                text: "Added your pet",
+                text: "L’animal a été ajouté à ton profil.",
                 fields: [{
-                    name: "🐶┆Pet",
+                    name: "🐶┆Animal",
                     value: `\`\`\`${pet}\`\`\``,
                     inline: true,
                 }],
@@ -29,7 +29,7 @@ module.exports = async (client, interaction, args) => {
             }, interaction);
         }
         else {
-            return client.errNormal({ error: "No profile found! Open a profile with createprofile", type:'editreply' }, interaction);
+            return client.errNormal({ error: "Aucun profil trouvé ! Crée d’abord ton profil avec /profile create.", type:'editreply' }, interaction);
         }
     })
 

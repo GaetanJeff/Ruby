@@ -4,7 +4,7 @@ module.exports = async (client, interaction, args) => {
 
     const country = interaction.options.getString('country');
 
-    if (country.length > 50) return client.errNormal({ error: "Your origin cannot be longer than 50 characters", type: 'editreply' }, interaction);
+    if (country.length > 50) return client.errNormal({ error: "Ton origine ne peut pas dépasser 50 caractères.", type: 'editreply' }, interaction);
 
     Schema.findOne({ User: interaction.user.id }, async (err, data) => {
         if (data) {
@@ -12,9 +12,9 @@ module.exports = async (client, interaction, args) => {
             data.save();
 
             client.succNormal({
-                text: "Your origin is set",
+                text: "Ton origine a été enregistrée.",
                 fields: [{
-                    name: "🌍┆Country",
+                    name: "🌍┆Pays",
                     value: `\`\`\`${country}\`\`\``,
                     inline: true,
                 }],
@@ -22,7 +22,7 @@ module.exports = async (client, interaction, args) => {
             }, interaction);
         }
         else {
-            return client.errNormal({ error: "No profile found! Open a profile with createprofile", type:'editreply' }, interaction);
+            return client.errNormal({ error: "Aucun profil trouvé ! Crée d’abord ton profil avec /profile create.", type:'editreply' }, interaction);
         }
     })
 }

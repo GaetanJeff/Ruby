@@ -5,153 +5,153 @@ const Discord = require('discord.js');
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('economy')
-        .setDescription('Play the economy game in your server')
+        .setDescription('Jouer au jeu d’économie de ton serveur')
         .addSubcommand(subcommand =>
             subcommand
                 .setName('help')
-                .setDescription('Get information about the economy category commands')
+                .setDescription('Afficher les commandes de la catégorie économie')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('additem')
-                .setDescription('Add a role item to the economy store')
-                .addRoleOption(option => option.setName('role').setDescription('Select a role').setRequired(true))
-                .addNumberOption(option => option.setName('amount').setDescription('Enter a amount').setRequired(true))
+                .setDescription('Ajouter un rôle à la boutique')
+                .addRoleOption(option => option.setName('role').setDescription('Choisir un rôle').setRequired(true))
+                .addNumberOption(option => option.setName('amount').setDescription('Saisir un montant').setRequired(true))
 
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('addmoney')
-                .setDescription('Add money to a user')
-                .addUserOption(option => option.setName('user').setDescription('Select a user').setRequired(true))
-                .addNumberOption(option => option.setName('amount').setDescription('Enter a amount').setRequired(true))
+                .setDescription('Ajouter de l’argent à un membre')
+                .addUserOption(option => option.setName('user').setDescription('Choisir un membre').setRequired(true))
+                .addNumberOption(option => option.setName('amount').setDescription('Saisir un montant').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('balance')
-                .setDescription('See your balance')
-                .addUserOption(option => option.setName('user').setDescription('Select a user').setRequired(false))
+                .setDescription('Consulter un solde')
+                .addUserOption(option => option.setName('user').setDescription('Choisir un membre').setRequired(false))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('beg')
-                .setDescription('Beg for money')
+                .setDescription('Mendier de l’argent')
         )
         .addSubcommand((subcommand) =>
             subcommand
                 .setName('buy')
-                .setDescription('Buy items in the Bot store')
+                .setDescription('Acheter un article dans la boutique du bot')
 
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('clear')
-                .setDescription('Clear the economy')
+                .setDescription('Réinitialiser l’économie du serveur')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('crime')
-                .setDescription('Commit a crime')
+                .setDescription('Commettre un délit')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('daily')
-                .setDescription('Claim your daily money')
+                .setDescription('Récupérer ta récompense quotidienne')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('deleteitem')
-                .setDescription('Delete a role item from the economy store')
-                .addRoleOption(option => option.setName('role').setDescription('Select a role').setRequired(true))
+                .setDescription('Retirer un rôle de la boutique')
+                .addRoleOption(option => option.setName('role').setDescription('Choisir un rôle').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('deposit')
-                .setDescription('Deposit money to the bank')
-                .addNumberOption(option => option.setName('amount').setDescription('Enter a amount').setRequired(true))
+                .setDescription('Déposer de l’argent à la banque')
+                .addNumberOption(option => option.setName('amount').setDescription('Saisir un montant').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('fish')
-                .setDescription('Fish some fish')
+                .setDescription('Pêcher un poisson')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('hourly')
-                .setDescription('Claim your hourly money')
+                .setDescription('Récupérer ta récompense horaire')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('hunt')
-                .setDescription('Hunt some animals')
+                .setDescription('Chasser un animal')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('monthly')
-                .setDescription('Claim your monthly money')
+                .setDescription('Récupérer ta récompense mensuelle')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('pay')
-                .setDescription('Pay a user')
-                .addUserOption(option => option.setName('user').setDescription('Select a user').setRequired(true))
-                .addNumberOption(option => option.setName('amount').setDescription('Enter a amount').setRequired(true))
+                .setDescription('Envoyer de l’argent à un membre')
+                .addUserOption(option => option.setName('user').setDescription('Choisir un membre').setRequired(true))
+                .addNumberOption(option => option.setName('amount').setDescription('Saisir un montant').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('present')
-                .setDescription('Get a weekly present')
+                .setDescription('Récupérer ton cadeau hebdomadaire')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('removemoney')
-                .setDescription('Remove money from a user')
-                .addUserOption(option => option.setName('user').setDescription('Select a user').setRequired(true))
-                .addNumberOption(option => option.setName('amount').setDescription('Enter a amount').setRequired(true))
+                .setDescription('Retirer de l’argent à un membre')
+                .addUserOption(option => option.setName('user').setDescription('Choisir un membre').setRequired(true))
+                .addNumberOption(option => option.setName('amount').setDescription('Saisir un montant').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('rob')
-                .setDescription('Rob a user')
-                .addUserOption(option => option.setName('user').setDescription('Select a user').setRequired(true))
+                .setDescription('Voler un membre')
+                .addUserOption(option => option.setName('user').setDescription('Choisir un membre').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('store')
-                .setDescription('Show the store of this guild')
+                .setDescription('Afficher la boutique du serveur')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('weekly')
-                .setDescription('Claim your weekly money')
+                .setDescription('Récupérer ta récompense hebdomadaire')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('withdraw')
-                .setDescription('Withdraw your money')
-                .addNumberOption(option => option.setName('amount').setDescription('Enter a amount').setRequired(true))
+                .setDescription('Retirer de l’argent de la banque')
+                .addNumberOption(option => option.setName('amount').setDescription('Saisir un montant').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('work')
-                .setDescription('Go to work')
+                .setDescription('Aller travailler')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('yearly')
-                .setDescription('Claim your yearly money')
+                .setDescription('Récupérer ta récompense annuelle')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('leaderboard')
-                .setDescription('See the economy leaderboard')
+                .setDescription('Afficher le classement économique')
                 .addStringOption(option =>
                     option.setName('type')
-                        .setDescription('The leaderboard type that you want')
+                        .setDescription('Choisir le type de classement')
                         .setRequired(true)
                         .addChoices(
-                            {name: 'Money', value: 'money'},
-                            {name: 'Bank', value: 'bank'}
+                            {name: 'Argent liquide', value: 'money'},
+                            {name: 'Banque', value: 'bank'}
                         )
                 )
         )

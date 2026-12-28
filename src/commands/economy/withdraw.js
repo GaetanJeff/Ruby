@@ -7,15 +7,14 @@ module.exports = async (client, interaction, args) => {
     let amount = interaction.options.getNumber('amount');
     let user = interaction.user;
 
-    if (!amount) return client.errUsage({ usage: "withdraw [amount]", type: 'editreply' }, interaction);
+    if (!amount) return client.errUsage({ usage: "withdraw [montant]", type: 'editreply' }, interaction);
 
-    if (isNaN(amount)) return client.errNormal({ error: "Enter a valid number!", type: 'editreply' }, interaction);
-
-    if (amount < 0) return client.errNormal({ error: `You can't withdraw negative money!`, type: 'editreply' }, interaction);
+    if (isNaN(amount)) return client.errNormal({ error: "Saisis un nombre valide !", type: 'editreply' }, interaction);
+    if (amount < 0) return client.errNormal({ error: `Tu ne peux pas retirer une somme négative !`, type: 'editreply' }, interaction);
 
     Schema.findOne({ Guild: interaction.guild.id, User: user.id }, async (err, data) => {
         if (data) {
-            if (data.Bank === 0) return client.errNormal({ error: `You have nothing left in the bank!`, type: 'editreply' }, interaction);
+            if (data.Bank === 0) return client.errNormal({ error: `Ton compte bancaire est vide !`, type: 'editreply' }, interaction);
 
             let money = parseInt(amount);
 
@@ -24,10 +23,10 @@ module.exports = async (client, interaction, args) => {
             data.save();
 
             client.succNormal({
-                text: `You've have withdrawn some money from your bank!`,
+                text: `Tu as retiré de l’argent de ton compte bancaire.`,
                 fields: [
                     {
-                        name: `${client.emotes.economy.coins}┆Amount`,
+                        name: `${client.emotes.economy.coins}┆Montant`,
                         value: `$${amount}`,
                         inline: true
                     }
@@ -36,7 +35,7 @@ module.exports = async (client, interaction, args) => {
             }, interaction);
         }
         else {
-            client.errNormal({ text: `You don't have any money to withdraw!`, type: 'editreply' }, interaction);
+            client.errNormal({ text: `Tu n’as pas d’argent à retirer !`, type: 'editreply' }, interaction);
         }
     })
 }

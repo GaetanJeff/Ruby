@@ -5,11 +5,11 @@ const Discord = require('discord.js');
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('fun')
-        .setDescription('Run fun commands in Bot')
+        .setDescription('Utiliser les commandes de divertissement du bot')
         .addSubcommand(subcommand =>
             subcommand
                 .setName('help')
-                .setDescription('Get information about the fun category commands')
+                .setDescription('Afficher les commandes de divertissement')
         )
 
         // Meme Commands
@@ -17,31 +17,31 @@ module.exports = {
         .addSubcommandGroup((group) =>
             group
                 .setName('meme')
-                .setDescription('See all the fun meme commands in Bot')
+                .setDescription('Afficher les commandes de mèmes')
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('confused')
-                        .setDescription('React with a Confused Nick Young meme')
+                        .setDescription('Réagir avec le mème de Nick Young perplexe')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('cleverrate')
-                        .setDescription('See how much clever you are')
+                        .setDescription('Découvrir ton indice d’intelligence')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('dinochrome')
-                        .setDescription('Dinosaur in Chrome')
+                        .setDescription('Afficher un dinosaure dans Chrome')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('epicgamerrate')
-                        .setDescription('See how much of an epic gamer you are')
+                        .setDescription('Découvrir ton indice de gamer')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('howgay')
-                        .setDescription('See how gay you are')
+                        .setDescription('Afficher un indice de fierté aléatoire')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
@@ -52,17 +52,17 @@ module.exports = {
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('simprate')
-                        .setDescription('See how simp you are')
+                        .setDescription('Découvrir ton indice de simp')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('stankrate')
-                        .setDescription('See how stanky you are')
+                        .setDescription('Découvrir ton indice de puanteur')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('rickroll')
-                        .setDescription('Get a rickroll')
+                        .setDescription('Se faire piéger par un Rickroll')
                 )
         )
 
@@ -71,38 +71,38 @@ module.exports = {
         .addSubcommandGroup((group) =>
             group
                 .setName('user')
-                .setDescription('See all the fun user commands in Bot')
+                .setDescription('Afficher les commandes de divertissement pour les membres')
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('hack')
-                        .setDescription('Hack your friends or enemies!')
-                        .addUserOption(option => option.setName('user').setDescription('Select a user').setRequired(true))
+                        .setDescription('Lancer une simulation de piratage pour un membre')
+                        .addUserOption(option => option.setName('user').setDescription('Choisir un membre').setRequired(true))
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('hug')
-                        .setDescription('Give a hug to a user')
-                        .addUserOption(option => option.setName('user').setDescription('Select a user').setRequired(true))
+                        .setDescription('Faire un câlin à un membre')
+                        .addUserOption(option => option.setName('user').setDescription('Choisir un membre').setRequired(true))
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('kill')
                         .setDescription('Kill a user')
-                        .addUserOption(option => option.setName('user').setDescription('Select a user').setRequired(true))
+                        .addUserOption(option => option.setName('user').setDescription('Choisir un membre').setRequired(true))
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('lovemeter')
-                        .setDescription('See how much you fit in with someone')
-                        .addUserOption(option => option.setName('user1').setDescription('Select a user').setRequired(true))
-                        .addUserOption(option => option.setName('user2').setDescription('Select a user').setRequired(true))
+                        .setDescription('Calculer la compatibilité entre deux membres')
+                        .addUserOption(option => option.setName('user1').setDescription('Choisir le premier membre').setRequired(true))
+                        .addUserOption(option => option.setName('user2').setDescription('Choisir le second membre').setRequired(true))
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('sudo')
-                        .setDescription('Say something like someone else')
-                        .addUserOption(option => option.setName('user').setDescription('Select a user').setRequired(true))
-                        .addStringOption(option => option.setName('text').setDescription('Enter a text').setRequired(true))
+                        .setDescription('Envoyer un message en tant qu’un autre membre')
+                        .addUserOption(option => option.setName('user').setDescription('Choisir un membre').setRequired(true))
+                        .addStringOption(option => option.setName('text').setDescription('Saisir un texte').setRequired(true))
                 )
         )
 
@@ -111,30 +111,30 @@ module.exports = {
         .addSubcommandGroup((group) =>
             group
                 .setName('text')
-                .setDescription('See all the fun text commands in Bot')
+                .setDescription('Afficher les commandes de texte')
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('ascii')
-                        .setDescription('Make ascii text')
-                        .addStringOption(option => option.setName('text').setDescription('Enter a text').setRequired(true))
+                        .setDescription('Créer un texte ASCII')
+                        .addStringOption(option => option.setName('text').setDescription('Saisir un texte').setRequired(true))
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('gif')
-                        .setDescription('Search a gif')
-                        .addStringOption(option => option.setName('text').setDescription('Enter a text').setRequired(true))
+                        .setDescription('Rechercher un GIF')
+                        .addStringOption(option => option.setName('text').setDescription('Saisir un texte').setRequired(true))
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('reverse')
-                        .setDescription('Reverse your text')
-                        .addStringOption(option => option.setName('text').setDescription('Enter a text').setRequired(true))
+                        .setDescription('Inverser un texte')
+                        .addStringOption(option => option.setName('text').setDescription('Saisir un texte').setRequired(true))
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('say')
-                        .setDescription('Have the bot say something')
-                        .addStringOption(option => option.setName('text').setDescription('Enter a text').setRequired(true))
+                        .setDescription('Faire dire quelque chose au bot')
+                        .addStringOption(option => option.setName('text').setDescription('Saisir un texte').setRequired(true))
                 )
         )
 
@@ -143,36 +143,36 @@ module.exports = {
         .addSubcommandGroup((group) =>
             group
                 .setName('extra')
-                .setDescription('See all the fun extra commands in Bot')
+                .setDescription('Afficher les commandes de divertissement supplémentaires')
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('birdfact')
-                        .setDescription('Get a random bird fact')
+                        .setDescription('Découvrir une anecdote aléatoire sur les oiseaux')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('catfact')
-                        .setDescription('Get a random cat fact')
+                        .setDescription('Découvrir une anecdote aléatoire sur les chats')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('dogfact')
-                        .setDescription('Get a random dog fact')
+                        .setDescription('Découvrir une anecdote aléatoire sur les chiens')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('fact')
-                        .setDescription('Get a random fact')
+                        .setDescription('Découvrir une anecdote aléatoire')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('koalafact')
-                        .setDescription('Get a random koalafact fact')
+                        .setDescription('Découvrir une anecdote aléatoire sur les koalas')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('pandafact')
-                        .setDescription('Get a random pandafact fact')
+                        .setDescription('Découvrir une anecdote aléatoire sur les pandas')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
@@ -182,12 +182,12 @@ module.exports = {
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('worldclock')
-                        .setDescription('Shows the world clock(s)')
+                        .setDescription('Afficher l’heure dans le monde')
                 )
                 .addSubcommand(subcommand =>
                     subcommand
                         .setName('xmas')
-                        .setDescription('See the number of days until Christmas')
+                        .setDescription('Afficher le nombre de jours avant Noël')
                 )
         ),
 
