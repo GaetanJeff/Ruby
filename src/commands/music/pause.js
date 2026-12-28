@@ -1,28 +1,14 @@
 const Discord = require('discord.js');
+const getMusicQueue = require('../../assets/utils/musicQueue');
 
 module.exports = async (client, interaction, args) => {
-    const player = client.player.players.get(interaction.guild.id);
+    const player = getMusicQueue(client, interaction);
+    if (!player) return;
 
-    const channel = interaction.member.voice.channel;
-    if (!channel) return client.errNormal({
-        error: `You're not in a voice channel!`,
-        type: 'editreply'
-    }, interaction);
-
-    if (player && (channel.id !== player?.voiceChannel)) return client.errNormal({
-        error: `You're not in the same voice channel!`,
-        type: 'editreply'
-    }, interaction);
-
-    if (!player || !player.queue.current) return client.errNormal({
-        error: "There are no songs playing in this server",
-        type: 'editreply'
-    }, interaction);
-
-    player.pause(true)
+    player.node.pause();
 
     client.succNormal({
-        text: `Paused the music!`,
+        text: `La musique est en pause.`,
         type: 'editreply'
     }, interaction);
 }

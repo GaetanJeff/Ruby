@@ -1,29 +1,16 @@
 const Discord = require('discord.js');
+const { QueueRepeatMode } = require('discord-player');
+const getMusicQueue = require('../../assets/utils/musicQueue');
 
 module.exports = async (client, interaction, args) => {
-    const player = client.player.players.get(interaction.guild.id);
+    const player = getMusicQueue(client, interaction);
+    if (!player) return;
 
-    const channel = interaction.member.voice.channel;
-    if (!channel) return client.errNormal({
-        error: `You're not in a voice channel!`,
-        type: 'editreply'
-    }, interaction);
-
-    if (player && (channel.id !== player?.voiceChannel)) return client.errNormal({
-        error: `You're not in the same voice channel!`,
-        type: 'editreply'
-    }, interaction);
-
-    if (!player || !player.queue.current) return client.errNormal({
-        error: "There are no songs playing in this server",
-        type: 'editreply'
-    }, interaction);
-
-    player.setTrackRepeat(!player.trackRepeat);
-    const trackRepeat = player.trackRepeat ? "enabled" : "disabled";
+    const trackRepeat = player.repeatMode === QueueRepeatMode.TRACK ? QueueRepeatMode.OFF : QueueRepeatMode.TRACK;
+    player.setRepeatMode(trackRepeat);
 
     client.succNormal({
-        text: `Loop is **${trackRepeat}** for the current song`,
+        text: `La répétition du titre est **${trackRepeat === QueueRepeatMode.TRACK ? 'activée' : 'désactivée'}**.`,
         type: 'editreply'
     }, interaction);
 }

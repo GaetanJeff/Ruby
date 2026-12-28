@@ -11,16 +11,16 @@ module.exports = async (client, interaction, args) => {
 
     const number = interaction.options.getNumber('number');
 
-    if (!number || isNaN(number)) return client.errUsage({ usage: "music-trivia [amount of numbers]", type: 'editreply' }, interaction);
+    if (!number || isNaN(number)) return client.errUsage({ usage: "music-trivia [nombre de titres]", type: 'editreply' }, interaction);
 
     const channel = interaction.member.voice.channel;
-    if (!channel) return client.errNormal({ error: `You're not in a voice channel!`, type: 'editreply' }, interaction);
+    if (!channel) return client.errNormal({ error: `Vous devez d’abord rejoindre un salon vocal.`, type: 'editreply' }, interaction);
 
-    if (interaction.guild.members.me.voice.channel && interaction.member.voice.channel.id !== interaction.guild.members.me.voice.channel.id) return client.errNormal({ error: `You are not in the same voice channel!`, type: 'editreply' }, interaction);
+    if (interaction.guild.members.me.voice.channel && interaction.member.voice.channel.id !== interaction.guild.members.me.voice.channel.id) return client.errNormal({ error: `Vous devez être dans le même salon vocal que le bot.`, type: 'editreply' }, interaction);
 
-    if (interaction.client.playerManager.get(interaction.guild.id)) return client.errNormal({ error: `You can't use this while a track is playing!`, type: 'editreply' }, interaction);
+    if (interaction.client.player.nodes.get(interaction.guild.id)?.node.isPlaying()) return client.errNormal({ error: `Vous ne pouvez pas jouer pendant la lecture d’un titre.`, type: 'editreply' }, interaction);
 
-    if (interaction.client.triviaManager.get(interaction.guildId)) return client.errNormal({ error: `There is already a trivia in play!`, type: 'editreply' }, interaction);
+    if (interaction.client.triviaManager.get(interaction.guildId)) return client.errNormal({ error: `Un quiz musical est déjà en cours.`, type: 'editreply' }, interaction);
 
     const jsonSongs = fs.readFileSync(
         './src/config/data/musictrivia.json',
@@ -79,8 +79,8 @@ async function handleSubscription(interaction, player, client) {
     player.process(player.queue);
 
     client.embed({
-        title: `🎶・Music Quiz`,
-        desc: `Get ready! Vote skip the song by entering the word 'skip'. Good luck! \n\n**Songs in queue:** ${queue.length} \n**Time to play:** 30 seconds`,
+        title: `🎶・Quiz musical`,
+        desc: `Préparez-vous ! Écrivez « skip » pour passer un titre. Bonne chance !\n\n**Titres dans la file :** ${queue.length}\n**Durée d’écoute :** 30 secondes`,
         type: 'editreply'
     }, interaction);
 }

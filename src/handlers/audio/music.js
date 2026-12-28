@@ -1,235 +1,66 @@
 const Discord = require('discord.js');
-const Voice = require('@discordjs/voice');
 
 module.exports = (client) => {
     client.on(Discord.Events.InteractionCreate, async (interaction) => {
-        if (interaction.isButton()) {
-            if (interaction.customId == "Bot-musicpause") {
-                interaction.deferUpdate();
+        if (!interaction.isButton() || !interaction.customId.startsWith('Bot-music')) return;
 
-                const player = client.player.players.get(interaction.guild.id);
-                if (!player) return;
+        const player = client.player.nodes.get(interaction.guild.id);
+        await interaction.deferUpdate();
+        if (!player) return;
 
-                player.pause(true)
+        switch (interaction.customId) {
+            case 'Bot-musicpause':
+            case 'Bot-musicstart': {
+                const paused = interaction.customId === 'Bot-musicpause';
+                if (paused) player.node.pause();
+                else player.node.resume();
 
-                const embedData = interaction.message.embeds[0];
-
-                let row = new Discord.ActionRowBuilder()
-                    .addComponents(
-                        new Discord.ButtonBuilder()
-                            .setEmoji(client.emotes.music.previous)
-                            .setCustomId("Bot-musicprev")
-                            .setStyle(Discord.ButtonStyle.Secondary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji(client.emotes.music.play)
-                            .setCustomId("Bot-musicstart")
-                            .setStyle(Discord.ButtonStyle.Secondary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji(client.emotes.music.stop)
-                            .setCustomId("Bot-musicstop")
-                            .setStyle(Discord.ButtonStyle.Secondary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji(client.emotes.music.next)
-                            .setCustomId("Bot-musicnext")
-                            .setStyle(Discord.ButtonStyle.Secondary),
-                    );
-
-                client.embed({
-                    title: embedData.title,
-                    url: embedData.url,
-                    desc: `Music is currently paused`,
-                    thumbnail: embedData.thumbnail.url,
-                    fields: embedData.fields,
-                    components: [row],
-                    color: client.config.colors.error,
+                const embed = interaction.message.embeds[0];
+                return client.embed({
+                    title: embed.title,
+                    url: embed.url,
+                    desc: paused ? `La musique est en pause.` : `La musique a repris.`,
+                    thumbnail: embed.thumbnail?.url,
+                    fields: embed.fields,
+                    components: [controls(client, paused)],
+                    color: paused ? client.config.colors.error : client.config.colors.normal,
                     type: 'edit'
-                }, interaction.message)
+                }, interaction.message);
             }
-
-            if (interaction.customId == "Bot-musicstart") {
-                interaction.deferUpdate();
-
-                const player = client.player.players.get(interaction.guild.id);
-                if (!player) return;
-
-                player.pause(false)
-
-                const embedData = interaction.message.embeds[0];
-
-                let row = new Discord.ActionRowBuilder()
-                    .addComponents(
-                        new Discord.ButtonBuilder()
-                            .setEmoji(client.emotes.music.previous)
-                            .setCustomId("Bot-musicprev")
-                            .setStyle(Discord.ButtonStyle.Secondary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji(client.emotes.music.pause)
-                            .setCustomId("Bot-musicpause")
-                            .setStyle(Discord.ButtonStyle.Secondary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji(client.emotes.music.stop)
-                            .setCustomId("Bot-musicstop")
-                            .setStyle(Discord.ButtonStyle.Secondary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji(client.emotes.music.next)
-                            .setCustomId("Bot-musicnext")
-                            .setStyle(Discord.ButtonStyle.Secondary),
-                    );
-
-                client.embed({
-                    title: embedData.title,
-                    url: embedData.url,
-                    desc: `Music is currently resumed`,
-                    thumbnail: embedData.thumbnail.url,
-                    fields: embedData.fields,
-                    components: [row],
-                    type: 'edit'
-                }, interaction.message)
-            }
-
-            if (interaction.customId == "Bot-musicstop") {
-                interaction.deferUpdate();
-
-                const player = client.player.players.get(interaction.guild.id);
-                if (!player) return;
-
-                player.destroy();
-
-                client.embed({
-                    desc: `Music is currently stopped`,
+            case 'Bot-musicstop':
+                player.delete();
+                return client.embed({
+                    desc: `La musique est arrêtée.`,
                     color: client.config.colors.error,
                     components: [],
                     type: 'edit'
-                }, interaction.message)
-            }
-
-            if (interaction.customId == "Bot-musicnext") {
-                interaction.deferUpdate();
-
-                const player = client.player.players.get(interaction.guild.id);
-                if (!player) return;
-
-                player.stop();
-
-                const track = player.queue.current;
-
-                let row = new Discord.ActionRowBuilder()
-                    .addComponents(
-                        new Discord.ButtonBuilder()
-                            .setEmoji("⏮️")
-                            .setCustomId("Bot-musicprev")
-                            .setStyle(Discord.ButtonStyle.Primary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji("⏸️")
-                            .setCustomId("Bot-musicpause")
-                            .setStyle(Discord.ButtonStyle.Primary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji("⏹️")
-                            .setCustomId("Bot-musicstop")
-                            .setStyle(Discord.ButtonStyle.Primary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji("⏭️")
-                            .setCustomId("Bot-musicnext")
-                            .setStyle(Discord.ButtonStyle.Primary),
-                    );
-
-                client.embed({
-                    title: `${client.emotes.normal.music}・${track.title}`,
-                    url: track.uri,
-                    desc: `Music started in <#${player.voiceChannel}>!`,
-                    thumbnail: track.thumbnail,
-                    fields: [
-                        {
-                            name: `👤┆Requested By`,
-                            value: `${track.requester}`,
-                            inline: true
-                        },
-                        {
-                            name: `${client.emotes.normal.clock}┆Ends at`,
-                            value: `<t:${((Date.now() / 1000) + (track.duration / 1000)).toFixed(0)}:f>`,
-                            inline: true
-                        },
-                        {
-                            name: `🎬┆Author`,
-                            value: `${track.author}`,
-                            inline: true
-                        }
-                    ],
-                    components: [row],
-                    type: 'edit'
-                }, interaction.message)
-            }
-
-            if (interaction.customId == "Bot-musicprev") {
-                interaction.deferUpdate();
-
-                const player = client.player.players.get(interaction.guild.id);
-                if (!player || !player.queue.previous) return;
-
-                const track = player.queue.previous;
-
-                let row = new Discord.ActionRowBuilder()
-                    .addComponents(
-                        new Discord.ButtonBuilder()
-                            .setEmoji("⏮️")
-                            .setCustomId("Bot-musicprev")
-                            .setStyle(Discord.ButtonStyle.Primary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji("⏸️")
-                            .setCustomId("Bot-musicpause")
-                            .setStyle(Discord.ButtonStyle.Primary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji("⏹️")
-                            .setCustomId("Bot-musicstop")
-                            .setStyle(Discord.ButtonStyle.Primary),
-
-                        new Discord.ButtonBuilder()
-                            .setEmoji("⏭️")
-                            .setCustomId("Bot-musicnext")
-                            .setStyle(Discord.ButtonStyle.Primary),
-                    );
-
-                client.embed({
-                    title: `${client.emotes.normal.music}・${track.title}`,
-                    url: track.uri,
-                    desc: `Music started in <#${player.voiceChannel}>!`,
-                    thumbnail: track.thumbnail,
-                    fields: [
-                        {
-                            name: `👤┆Requested By`,
-                            value: `${track.requester}`,
-                            inline: true
-                        },
-                        {
-                            name: `${client.emotes.normal.clock}┆Ends at`,
-                            value: `<t:${((Date.now() / 1000) + (track.duration / 1000)).toFixed(0)}:f>`,
-                            inline: true
-                        },
-                        {
-                            name: `🎬┆Author`,
-                            value: `${track.author}`,
-                            inline: true
-                        }
-                    ],
-                    components: [row],
-                    type: 'edit'
-                }, interaction.message)
-
-                player.play(player.queue.previous)
-            }
+                }, interaction.message);
+            case 'Bot-musicnext':
+                return player.node.skip();
+            case 'Bot-musicprev':
+                if (player.history.previousTrack) return player.history.previous();
+                break;
         }
     }).setMaxListeners(0);
-}
+};
 
- 
+function controls(client, paused) {
+    return new Discord.ActionRowBuilder().addComponents(
+        new Discord.ButtonBuilder()
+            .setEmoji(client.emotes.music.previous)
+            .setCustomId('Bot-musicprev')
+            .setStyle(Discord.ButtonStyle.Secondary),
+        new Discord.ButtonBuilder()
+            .setEmoji(paused ? client.emotes.music.play : client.emotes.music.pause)
+            .setCustomId(paused ? 'Bot-musicstart' : 'Bot-musicpause')
+            .setStyle(Discord.ButtonStyle.Secondary),
+        new Discord.ButtonBuilder()
+            .setEmoji(client.emotes.music.stop)
+            .setCustomId('Bot-musicstop')
+            .setStyle(Discord.ButtonStyle.Secondary),
+        new Discord.ButtonBuilder()
+            .setEmoji(client.emotes.music.next)
+            .setCustomId('Bot-musicnext')
+            .setStyle(Discord.ButtonStyle.Secondary)
+    );
+}

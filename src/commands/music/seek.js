@@ -1,42 +1,35 @@
 const Discord = require('discord.js');
+const getMusicQueue = require('../../assets/utils/musicQueue');
 
 const forHumans = require("../../assets/utils/forhumans.js");
 
 module.exports = async (client, interaction, args) => {
-    const player = client.player.players.get(interaction.guild.id);
+    const player = getMusicQueue(client, interaction);
+    if (!player) return;
 
-    const channel = interaction.member.voice.channel;
-    if (!channel) return client.errNormal({
-        error: `You're not in a voice channel!`,
-        type: 'editreply'
-    }, interaction);
+    const number = interaction.options.getNumber('time');
+    const track = player.currentTrack;
+    if (track.live || !Number.isFinite(number) || number < 0 || number * 1000 >= track.durationMS) {
+        return client.errNormal({
+            error: `La position doit être comprise entre 0 et la durée du titre.`,
+            type: 'editreply'
+        }, interaction);
+    }
 
-    if (player && (channel.id !== player?.voiceChannel)) return client.errNormal({
-        error: `You're not in the same voice channel!`,
-        type: 'editreply'
-    }, interaction);
-
-    if (!player || !player.queue.current) return client.errNormal({
-        error: "There are no songs playing in this server",
-        type: 'editreply'
-    }, interaction);
-
-    let number = interaction.options.getNumber('time');
-    player.seek(Number(number) * 1000);
-
-    const musicLength = (player.queue.current.isStream ? null : ((!player.queue.current || !player.queue.current.duration || isNaN(player.queue.current.duration)) ? null : player.queue.current.duration))
-    const nowTime = (!player.position || isNaN(player.position)) ? null : player.position;
+    await player.node.seek(number * 1000);
+    const nowTime = player.node.streamTime;
+    const musicLength = track.durationMS;
 
     const bar = await createProgressBar(musicLength, nowTime);
 
     client.succNormal({
-        text: `Seeked song to: ${format(Number(number) * 1000)}`,
+        text: `Lecture déplacée à ${format(Number(number) * 1000)}.`,
         fields: [
             {
-                name: `${client.emotes.normal.music}┆Progress`,
-                value: `${new Date(player.position).toISOString().slice(11, 19)} ┃ ` +
+                name: `${client.emotes.normal.music}┆Progression`,
+                value: `${format(nowTime)} ┃ ` +
                     bar +
-                    ` ┃ ${new Date(player.queue.current.duration).toISOString().slice(11, 19)}`,
+                ` ┃ ${track.duration}`,
                 inline: false
             }
         ],

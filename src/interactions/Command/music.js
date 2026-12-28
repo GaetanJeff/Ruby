@@ -5,19 +5,19 @@ const Discord = require('discord.js');
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('music')
-        .setDescription('Playing music in Bot')
+        .setDescription('Écouter de la musique')
         .addSubcommand(subcommand =>
             subcommand
                 .setName('help')
-                .setDescription('Get information about the music category commands')
+                .setDescription('Afficher les commandes de musique')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('bassboost')
-                .setDescription('Set the bassboost level')
+                .setDescription('Régler le niveau des basses')
                 .addStringOption(option =>
                     option.setName('level')
-                        .setDescription('The level of the bassboost')
+                        .setDescription('Niveau des basses')
                         .setRequired(true)
                         .addChoices(
                             { name: '0', value: '0' },
@@ -30,88 +30,88 @@ module.exports = {
         .addSubcommand(subcommand =>
             subcommand
                 .setName('play')
-                .setDescription('Start the music')
-                .addStringOption(option => option.setName('song').setDescription('Enter a song name/url').setRequired(true))
+                .setDescription('Lire un titre ou une playlist')
+                .addStringOption(option => option.setName('song').setDescription('Nom, URL de titre ou lien de playlist').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('clear')
-                .setDescription('Delete the music queue')
+                .setDescription('Vider la file d’attente')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('loop')
-                .setDescription('Loop the music')
+                .setDescription('Activer ou désactiver la répétition')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('lyrics')
-                .setDescription('Get the lyrics of the current song')
-                .addStringOption(option => option.setName('song').setDescription('Enter a song name'))
+                .setDescription('Afficher les paroles d’un titre')
+                .addStringOption(option => option.setName('song').setDescription('Nom du titre'))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('playing')
-                .setDescription('See which song is playing now')
+                .setDescription('Afficher le titre en cours')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('pause')
-                .setDescription('Pause the music')
+                .setDescription('Mettre la musique en pause')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('previous')
-                .setDescription('Play previous song')
+                .setDescription('Lire le titre précédent')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('queue')
-                .setDescription('See the music queue')
+                .setDescription('Afficher la file d’attente')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('resume')
-                .setDescription('Resume the music')
+                .setDescription('Reprendre la musique')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('remove')
-                .setDescription('Remove a song from the queue')
-                .addNumberOption(option => option.setName('number').setDescription('Song number').setRequired(true))
+                .setDescription('Retirer un titre de la file')
+                .addNumberOption(option => option.setName('number').setDescription('Numéro du titre').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('seek')
-                .setDescription('Seek the current playing music')
-                .addNumberOption(option => option.setName('time').setDescription('New song time').setRequired(true))
+                .setDescription('Avancer ou reculer dans le titre')
+                .addNumberOption(option => option.setName('time').setDescription('Nouvelle position en secondes').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('shuffle')
-                .setDescription('Shuffle the music')
+                .setDescription('Mélanger la file d’attente')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('skip')
-                .setDescription('Skip the current song')
+                .setDescription('Passer au titre suivant')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('skipto')
-                .setDescription('Skip to a new song')
-                .addNumberOption(option => option.setName('number').setDescription('Song number').setRequired(true))
+                .setDescription('Passer à un titre de la file')
+                .addNumberOption(option => option.setName('number').setDescription('Numéro du titre').setRequired(true))
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('stop')
-                .setDescription('Stop the music')
+                .setDescription('Arrêter la musique')
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('volume')
-                .setDescription('Set the music volume')
-                .addNumberOption(option => option.setName('amount').setDescription('New volume number'))
+                .setDescription('Régler le volume')
+                .addNumberOption(option => option.setName('amount').setDescription('Nouveau volume'))
         ),
 
     /** 

@@ -1,45 +1,31 @@
 const Discord = require('discord.js');
+const getMusicQueue = require('../../assets/utils/musicQueue');
 
 module.exports = async (client, interaction, args) => {
-    const player = client.player.players.get(interaction.guild.id);
-
-    const channel = interaction.member.voice.channel;
-    if (!channel) return client.errNormal({
-        error: `You're not in a voice channel!`,
-        type: 'editreply'
-    }, interaction);
-
-    if (player && (channel.id !== player?.voiceChannel)) return client.errNormal({
-        error: `You're not in the same voice channel!`,
-        type: 'editreply'
-    }, interaction);
-
-    if (!player || !player.queue.current) return client.errNormal({
-        error: "There are no songs playing in this server",
-        type: 'editreply'
-    }, interaction);
+    const player = getMusicQueue(client, interaction);
+    if (!player) return;
 
     let amount = interaction.options.getNumber('amount');
 
     if (!amount) return client.simpleEmbed({
-        desc: `${client.emotes.normal.volume}┆Current volume is **${player.volume}%**`,
+        desc: `${client.emotes.normal.volume}┆Le volume actuel est de **${player.node.volume} %**`,
         type: 'editreply'
     }, interaction);
 
     if (isNaN(amount) || amount === 'Infinity') return client.errNormal({
-        text: `Please enter a valid number!`,
+        text: `Veuillez saisir un nombre valide.`,
         type: 'editreply'
     }, interaction);
 
     if (Math.round(parseInt(amount)) < 1 || Math.round(parseInt(amount)) > 1000) return client.errNormal({
-        text: "Volume cannot exceed 1000%",
+        text: "Le volume ne peut pas dépasser 1 000 %.",
         type: 'editreply'
     }, interaction);
 
-    player.setVolume(parseInt(amount))
+    player.node.setVolume(parseInt(amount))
 
     client.succNormal({
-        text: `Volume set to **${amount}%**`,
+        text: `Le volume est réglé sur **${amount} %**.`,
         type: 'editreply'
     }, interaction);
 }
