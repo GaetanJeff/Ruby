@@ -35,10 +35,10 @@ module.exports = (client) => {
         content: content,
         components: components
     }, interaction) {
-        embed.setTitle(`${client.emotes.normal.error}・Error!`)
-        embed.setDescription(`Something went wrong!`)
+        embed.setTitle(`${client.emotes.normal.error}・Erreur !`)
+        embed.setDescription(`Une erreur est survenue.`)
         embed.addFields( 
-            { name: "💬┆Error comment", value: `\`\`\`${error}\`\`\``},
+            { name: "💬┆Détails de l’erreur", value: `\`\`\`${error}\`\`\``},
         )
         embed.setColor(client.config.colors.error)
 
@@ -58,10 +58,10 @@ module.exports = (client) => {
         content: content,
         components: components
     }, interaction) {
-        embed.setTitle(`${client.emotes.normal.error}・Error!`)
-        embed.setDescription(`You did not provide the correct arguments`)
+        embed.setTitle(`${client.emotes.normal.error}・Erreur !`)
+        embed.setDescription(`Les arguments fournis sont incorrects.`)
         embed.addFields(
-            { name: "💬┆Required arguments", value: `\`\`\`${usage}\`\`\``},    
+            { name: "💬┆Utilisation requise", value: `\`\`\`${usage}\`\`\``},
         )
         embed.setColor(client.config.colors.error)
 
@@ -82,10 +82,10 @@ module.exports = (client) => {
         content: content,
         components: components
     }, interaction) {
-        embed.setTitle(`${client.emotes.normal.error}・Error!`)
-        embed.setDescription(`You don't have the right permissions`)
+        embed.setTitle(`${client.emotes.normal.error}・Erreur !`)
+        embed.setDescription(`Tu ne disposes pas des autorisations nécessaires.`)
         embed.addFields(
-            { name: "🔑┆Required Permission", value: `\`\`\`${perms}\`\`\``},
+            { name: "🔑┆Autorisation requise", value: `\`\`\`${perms}\`\`\``},
         )
         embed.setColor(client.config.colors.error)
 
@@ -106,10 +106,10 @@ module.exports = (client) => {
         content: content,
         components: components
     }, interaction) {
-        embed.setTitle(`${client.emotes.normal.error}・Error!`)
-        embed.setDescription(`I don't have the right permissions`)
+        embed.setTitle(`${client.emotes.normal.error}・Erreur !`)
+        embed.setDescription(`Je ne dispose pas des autorisations nécessaires.`)
         embed.addFields(
-            { name: "🔑┆Required Permission", value: `\`\`\`${perms}\`\`\``},
+            { name: "🔑┆Autorisation requise", value: `\`\`\`${perms}\`\`\``},
         )
         embed.setColor(client.config.colors.error)
 
@@ -130,10 +130,10 @@ module.exports = (client) => {
         content: content,
         components: components
     }, interaction) {
-        embed.setTitle(`${client.emotes.normal.error}・Error!`)
-        embed.setDescription(`You've already done this once`)
+        embed.setTitle(`${client.emotes.normal.error}・Erreur !`)
+        embed.setDescription(`Tu as déjà effectué cette action.`)
         embed.addFields(
-            { name: "⏰┆Try again on", value: `<t:${time}:f>`},
+            { name: "⏰┆Réessaie le", value: `<t:${time}:f>`},
         )
         embed.setColor(client.config.colors.error)
 
@@ -158,7 +158,7 @@ module.exports = (client) => {
         content: content,
         components: components
     }, interaction) {
-        embed.setTitle(`${client.emotes.normal.check}・Success!`)
+        embed.setTitle(`${client.emotes.normal.check}・Succès !`)
         embed.setDescription(`${text}`)
         embed.setColor(client.config.colors.succes)
 

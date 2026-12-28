@@ -117,7 +117,7 @@ class TriviaPlayer {
                     let title = normalizeValue(this.queue[0].title);
                     let singer = normalizeValue(this.queue[0].singer);
 
-                    if (guess === 'skip') {
+                    if (guess === 'skip' || guess === 'passer') {
                         if (skippedArray.includes(msg.author.username)) {
                             return;
                         }
@@ -215,8 +215,8 @@ class TriviaPlayer {
                     )}: ${capitalize_Words(this.queue[0].title)}`;
 
                     this.textChannel.client.embed({
-                        title: `🎶・Music Quiz`,
-                        desc: `The song was:  ${song} \n\n${getLeaderBoard(Array.from(sortedScoreMap.entries()))}`,
+                        title: `🎶・Quiz musical`,
+                        desc: `Le titre était : ${song}\n\n${getLeaderBoard(Array.from(sortedScoreMap.entries()))}`,
                         edit: true
                     }, this.textChannel)
                     return;
@@ -252,8 +252,8 @@ class TriviaPlayer {
             console.log(err.message)
             if (err.message === 'FFmpeg/avconv not found!') {
                 this.textChannel.client.embed({
-                    title: `🎶・Music Quiz`,
-                    desc: `FFmpg/avconv not found!`,
+                    title: `🎶・Quiz musical`,
+                    desc: `FFmpeg/avconv est introuvable.`,
                     edit: true
                 }, this.textChannel)
                 return this.stop();
@@ -269,12 +269,12 @@ var getLeaderBoard = arr => {
     if (!arr[0]) return;
     let leaderBoard = '';
 
-    leaderBoard = `👑   **${arr[0][0]}:** ${arr[0][1]}  points`;
+    leaderBoard = `👑   **${arr[0][0]} :** ${arr[0][1]} point${arr[0][1] > 1 ? 's' : ''}`;
 
     if (arr.length > 1) {
         for (let i = 1; i < arr.length; i++) {
             leaderBoard =
-                leaderBoard + `\n\n   ${i + 1}: ${arr[i][0]}: ${arr[i][1]}  points`;
+                leaderBoard + `\n\n   ${i + 1} : ${arr[i][0]} : ${arr[i][1]} point${arr[i][1] > 1 ? 's' : ''}`;
         }
     }
     return leaderBoard;

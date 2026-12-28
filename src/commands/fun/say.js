@@ -4,13 +4,13 @@ module.exports = async (client, interaction, args) => {
     const text = interaction.options.getString('text');
 
     if (text.length >= 2000) return client.errNormal({ 
-        error: "You may not use more than 2000 characters!", 
+        error: "Le texte ne peut pas dépasser 2 000 caractères !",
         type: 'editreply' 
     }, interaction);
 
     await interaction.channel.send({ content: client.removeMentions(text) }).then(() => {
         client.succNormal({
-            text: `Message sent successfully`,
+            text: `Message envoyé avec succès.`,
             type: 'ephemeraledit'
         }, interaction)
     })

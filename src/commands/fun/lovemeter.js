@@ -4,15 +4,14 @@ module.exports = async (client, interaction, args) => {
     const user1 = interaction.options.getUser('user1');
     const user2 = interaction.options.getUser('user2');
 
-    if (!user1 || !user2) return client.errUsage({ usage: "lovemeter [user1]", type: 'editreply' }, interaction);
-
-    if (user1 == user2) return client.errNormal({ error: "You cannot give 2 of the same names!", type: 'editreply' }, interaction);
+    if (!user1 || !user2) return client.errUsage({ usage: "lovemeter [membre 1] [membre 2]", type: 'editreply' }, interaction);
+    if (user1 == user2) return client.errNormal({ error: "Choisis deux personnes différentes !", type: 'editreply' }, interaction);
 
     var result = Math.ceil(Math.random() * 100);
 
     client.embed({
-        title: `${client.emotes.normal.heart}・Love meter`,
-        desc: "See how much you match!",
+        title: `${client.emotes.normal.heart}・Compatibilité amoureuse`,
+        desc: "Découvre votre compatibilité !",
         fields: [
             {
                 name: "Name 1",

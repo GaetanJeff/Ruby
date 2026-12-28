@@ -9,7 +9,7 @@ module.exports = async (client, interaction, args) => {
         .then((res) => res.json()).catch({})
         .then(async (json) => {
             client.embed({
-                title: `💡・Random panda fact`,
+                title: `💡・Anecdote sur les pandas`,
                 desc: json.fact,
                 type: 'editreply',
             }, interaction);

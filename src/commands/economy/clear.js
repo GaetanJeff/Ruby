@@ -26,8 +26,8 @@ module.exports = async (client, interaction, args) => {
         );
 
     client.embed({
-        title: `⏰・Reset economy`,
-        desc: `Are you sure you want to reset the economy?`,
+        title: `⏰・Réinitialiser l’économie`,
+        desc: `Confirmer la réinitialisation de l’économie ?`,
         components: [row],
         type: 'editreply',
     }, interaction)
@@ -41,7 +41,7 @@ module.exports = async (client, interaction, args) => {
             var remove3 = await store.deleteMany({ Guild: interaction.guild.id });
 
             client.succNormal({
-                text: `The economy has been successfully reset in this guild!`,
+                text: `L’économie de ce serveur a bien été réinitialisée !`,
                 components: [],
                 type: 'editreply'
             }, interaction);
@@ -49,7 +49,7 @@ module.exports = async (client, interaction, args) => {
 
         if (i.customId == "eco_stop") {
             client.errNormal({
-                error: `The economy reset has been cancelled!`,
+                error: `La réinitialisation de l’économie a été annulée !`,
                 components: [],
                 type: 'editreply'
             }, interaction);
@@ -57,7 +57,7 @@ module.exports = async (client, interaction, args) => {
     })
         .catch(() => {
             client.errNormal({
-                error: "Time's up! Cancelled the economy reset!",
+                error: "Le délai a expiré : la réinitialisation de l’économie a été annulée.",
                 type: 'editreply'
             }, interaction);
         });

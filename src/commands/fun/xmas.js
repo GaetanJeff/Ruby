@@ -9,8 +9,8 @@ module.exports = async (client, interaction, args) => {
      let days = daysleft + 1
 
  client.embed({
-         title: `🎄・Christmas`,
-         desc: `${days} days until Christmas`,
+         title: `🎄・Noël`,
+         desc: `Encore ${days} jour${days > 1 ? 's' : ''} avant Noël`,
      type: 'editreply'
  }, interaction)
 }

@@ -24,7 +24,7 @@ module.exports = async (client, interaction, args) => {
     });
 
     client.embed({
-        title: `⏰・World clock`,
+        title: `⏰・Horloge mondiale`,
         fields: [
             {
                 name: ":flag_eu:┇London (GMT)",

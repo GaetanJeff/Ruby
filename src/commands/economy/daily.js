@@ -19,10 +19,10 @@ module.exports = async (client, interaction, args) => {
     else {
 
       client.succNormal({
-        text: `You've collected your daily reward!`,
+        text: `Tu as récupéré ta récompense quotidienne !`,
         fields: [
           {
-            name: `${client.emotes.economy.coins}┆Amount`,
+            name: `${client.emotes.economy.coins}┆Montant`,
             value: `$${amount}`,
             inline: true
           }

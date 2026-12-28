@@ -10,7 +10,7 @@ module.exports = async (client, interaction, args) => {
         .then(async (json) => {
 
             client.embed({
-                title: `🤖・Bot token`,
+                title: `🤖・Jeton du bot`,
                 desc: json.token,
                 type: 'editreply',
             }, interaction);

@@ -5,35 +5,35 @@ module.exports = async (client, interaction, args) => {
     const question = interaction.options.getString('question');
 
     var antwoorden = [
-        "Yes!",
-        "Unfortunately not",
-        "You are absolutely right!",
-        "No, sorry.",
-        "I agree",
-        "No idea!",
-        "I am not that smart ..",
-        "My sources say no!",
-        "It is certain",
-        "You can rely on it",
-        "Probably not",
-        "Everything points to a no",
-        "No doubt",
-        "Absolutely",
-        "I do not know"
+        "Oui !",
+        "Malheureusement, non.",
+        "Tu as tout à fait raison !",
+        "Non, désolé.",
+        "Je suis d’accord.",
+        "Aucune idée !",
+        "Je ne suis pas si intelligent…",
+        "Mes sources disent que non.",
+        "C’est certain.",
+        "Tu peux compter dessus.",
+        "Probablement pas.",
+        "Tout indique que non.",
+        "Sans aucun doute.",
+        "Absolument.",
+        "Je ne sais pas."
     ];
     var resultaat = Math.floor((Math.random() * antwoorden.length));
 
     client.embed({
         title: `${client.emotes.normal.ball}・8ball`,
-        desc: `See the answer on your question!`,
+        desc: `Voici la réponse à ta question !`,
         fields: [
             {
-                name: `💬┆Your Question`,
+                name: `💬┆Ta question`,
                 value: `\`\`\`${question}\`\`\``,
                 inline: false
             },
             {
-                name: `🤖┆Bot Answer`,
+                name: `🤖┆Réponse du bot`,
                 value: `\`\`\`${antwoorden[resultaat]}\`\`\``,
                 inline: false
             }

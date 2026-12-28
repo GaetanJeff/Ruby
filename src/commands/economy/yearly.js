@@ -18,15 +18,15 @@ module.exports = async (client, interaction, args) => {
     }
     else {
       client.succNormal({
-        text: `You've collected your yearly reward of **${client.emotes.economy.coins} $${amount}**`,
+        text: `Tu as récupéré ta récompense annuelle de **${client.emotes.economy.coins} $${amount}**`,
         type: 'editreply'
       }, interaction);
 
       client.succNormal({
-        text: `You've collected your yearly reward!`,
+        text: `Tu as récupéré ta récompense annuelle !`,
         fields: [
           {
-            name: `${client.emotes.economy.coins}┆Earned`,
+            name: `${client.emotes.economy.coins}┆Gains`,
             value: `$${amount}`,
             inline: true
           }

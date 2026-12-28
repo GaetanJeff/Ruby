@@ -80,7 +80,7 @@ async function handleSubscription(interaction, player, client) {
 
     client.embed({
         title: `🎶・Quiz musical`,
-        desc: `Préparez-vous ! Écrivez « skip » pour passer un titre. Bonne chance !\n\n**Titres dans la file :** ${queue.length}\n**Durée d’écoute :** 30 secondes`,
+        desc: `Préparez-vous ! Écrivez « passer » pour passer un titre (le mot « skip » fonctionne aussi). Bonne chance !\n\n**Titres dans la file :** ${queue.length}\n**Durée d’écoute :** 30 secondes`,
         type: 'editreply'
     }, interaction);
 }
