@@ -1,10 +1,8 @@
 const Discord = require('discord.js');
 
-module.exports = (client, player, track) => {
-    player.destroy(player.guild.id);
-
-    const channel = client.channels.cache.get(player.textChannel);
+module.exports = (client, queue) => {
+    const channel = queue.metadata;
     client.errNormal({
-        error: "Queue is empty, Leaving voice channel"
+        error: "La file d’attente est vide. Je quitte le salon vocal."
     }, channel)
 };

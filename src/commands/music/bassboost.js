@@ -1,7 +1,9 @@
 const Discord = require('discord.js');
+const getMusicQueue = require('../../assets/utils/musicQueue');
 
 module.exports = async (client, interaction, args) => {
-    const player = client.player.players.get(interaction.guild.id);
+    const player = getMusicQueue(client, interaction);
+    if (!player) return;
 
     const levels = {
         0: 0.0,
@@ -10,34 +12,21 @@ module.exports = async (client, interaction, args) => {
         3: 2.0,
     };
 
-    const channel = interaction.member.voice.channel;
-    if (!channel) return client.errNormal({
-        error: `You're not in a voice channel!`,
-        type: 'editreply'
-    }, interaction);
-
-    if (player && (channel.id !== player?.voiceChannel)) return client.errNormal({
-        error: `You're not in the same voice channel!`,
-        type: 'editreply'
-    }, interaction);
-
-    if (!player || !player.queue.current) return client.errNormal({
-        error: "There are no songs playing in this server",
-        type: 'editreply'
-    }, interaction);
-
     let level = interaction.options.getString('level');
 
-    const bands = new Array(3)
-        .fill(null)
-        .map((_, i) =>
-            ({ band: i, gain: levels[level] })
-        );
+    const bands = Array.from({ length: 15 }, (_, band) => ({
+        band,
+        gain: band < 5 ? levels[level] : 0
+    }));
 
-    player.setEQ(...bands);
+    if (!player.filters.equalizer) return client.errNormal({
+        error: `L’égaliseur n’est pas disponible pour ce lecteur.`,
+        type: 'editreply'
+    }, interaction);
+    player.filters.equalizer.setEQ(bands);
 
     client.succNormal({
-        text: `Bass boost level adjusted to **level ${level}**`,
+        text: `Niveau des basses réglé sur **${level}**.`,
         type: 'editreply'
     }, interaction);
 }

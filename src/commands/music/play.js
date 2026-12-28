@@ -1,242 +1,170 @@
-const Discord = require('discord.js');
+const axios = require('axios');
+const { QueryType } = require('discord-player');
 
-module.exports = async (client, interaction, args) => {
-    if (!interaction.member.voice.channel) return client.errNormal({
-        error: `You're not in a voice channel!`,
+const queueOptions = (channel) => ({
+    metadata: channel,
+    leaveOnEmpty: true,
+    leaveOnEnd: true,
+    leaveOnStop: true,
+    selfDeaf: true,
+    equalizer: true,
+    volume: 50
+});
+
+module.exports = async (client, interaction) => {
+    const voiceChannel = interaction.member.voice.channel;
+    if (!voiceChannel) return client.errNormal({
+        error: `Vous devez d’abord rejoindre un salon vocal.`,
         type: 'editreply'
     }, interaction);
 
-    let channel = interaction.member.voice ? interaction.member.voice.channel : null;
-    if (!channel) return client.errNormal({
-        error: `The channel does not exist!`,
+    if (!voiceChannel.joinable) return client.errNormal({
+        error: `Je ne peux pas rejoindre ce salon vocal.`,
         type: 'editreply'
     }, interaction);
 
-    let player = client.player.players.get(interaction.guild.id);
-
-    if (player && (channel.id !== player?.voiceChannel)) return client.errNormal({
-        error: `You are not in the same voice channel!`,
+    const existingQueue = client.player.nodes.get(interaction.guild.id);
+    if (existingQueue && existingQueue.channel?.id !== voiceChannel.id) return client.errNormal({
+        error: `Vous devez être dans le même salon vocal que le bot.`,
         type: 'editreply'
     }, interaction);
 
-    if (!player) {
-        player = client.player.create({
-            guild: interaction.guild.id,
-            voiceChannel: channel.id,
-            textChannel: interaction.channel.id,
-            selfDeafen: true
-        });
-
-        if (!channel.joinable) return client.errNormal({
-            error: `That channel isn\'t joinable`,
-            type: 'editreply'
-        }, interaction);
-        player.connect()
-
-        setTimeout(() => {
-            if (channel.type == Discord.ChannelType.GuildStageVoice) {
-                interaction.guild.members.me.voice.setSuppressed(false);
-            }
-        }, 500)
-    }
-
-    player = client.player.players.get(interaction.guild.id);
-    if (player.state !== "CONNECTED") player.connect();
-
-    var query = interaction.options.getString('song');
-
+    const query = interaction.options.getString('song');
     client.simpleEmbed({
-        desc: `🔎┆Searching...`,
+        desc: `🔎┆Recherche en cours…`,
         type: 'editreply'
-    }, interaction)
+    }, interaction);
 
-    const res = await player.search(query, interaction.user);
-
-    if (res.loadType === 'LOAD_FAILED') {
-        if (!player.queue.current) player.destroy();
-        return client.errNormal({
-            error: `Error getting music. Please try again in a few minutes`,
-            type: 'editreply'
-        }, interaction);
-    }
-
-    switch (res.loadType) {
-        case 'NO_MATCHES': {
-            if (!player.queue.current) player.destroy()
-            await client.errNormal({
-                error: `No music was found`,
+    try {
+        const deezer = parseDeezerUrl(query);
+        if (deezer) {
+            const playlist = await loadDeezerTracks(deezer);
+            const tracks = await findYouTubeTracks(client, playlist.tracks, interaction.user);
+            if (!tracks.length) return client.errNormal({
+                error: `Aucun titre de cette playlist Deezer n’a pu être trouvé sur YouTube.`,
                 type: 'editreply'
             }, interaction);
-            break;
-        }
 
-        case 'TRACK_LOADED': {
-            const track = res.tracks[0];
-            await player.queue.add(track);
+            const result = await client.player.play(voiceChannel, tracks[0], {
+                requestedBy: interaction.user,
+                nodeOptions: queueOptions(interaction.channel)
+            });
+            if (tracks.length > 1) result.queue.addTrack(tracks.slice(1));
 
-            if (!player.playing && !player.paused) {
-                player.play();
-            }
-            else {
-                client.embed({
-                    title: `${client.emotes.normal.music}・${track.title}`,
-                    url: track.uri,
-                    desc: `The song has been added to the queue!`,
-                    thumbnail: track.thumbnail,
-                    fields: [
-                        {
-                            name: `👤┆Requested By`,
-                            value: `${track.requester}`,
-                            inline: true
-                        },
-                        {
-                            name: `${client.emotes.normal.clock}┆Ends at`,
-                            value: `<t:${((Date.now() / 1000) + (track.duration / 1000)).toFixed(0)}:f>`,
-                            inline: true
-                        },
-                        {
-                            name: `🎬┆Author`,
-                            value: `${track.author}`,
-                            inline: true
-                        }
-                    ],
-                    type: 'editreply'
-                }, interaction)
-            }
-            break;
-        }
-
-        case 'PLAYLIST_LOADED': {
-            await player.queue.add(res.tracks);
-            if (!player.playing && !player.paused) player.play()
-            else {
-
-            }
-            break;
-        }
-
-        case 'SEARCH_RESULT': {
-            let max = 5, collected, filter = (i) => i.user.id === interaction.user.id;
-            if (res.tracks.length < max) max = res.tracks.length;
-
-            let row = new Discord.ActionRowBuilder()
-                .addComponents(
-                    new Discord.ButtonBuilder()
-                        .setEmoji("1️⃣")
-                        .setCustomId("1")
-                        .setStyle(Discord.ButtonStyle.Secondary),
-
-                    new Discord.ButtonBuilder()
-                        .setEmoji("2️⃣")
-                        .setCustomId("2")
-                        .setStyle(Discord.ButtonStyle.Secondary),
-
-                    new Discord.ButtonBuilder()
-                        .setEmoji("3️⃣")
-                        .setCustomId("3")
-                        .setStyle(Discord.ButtonStyle.Secondary),
-
-                    new Discord.ButtonBuilder()
-                        .setEmoji("4️⃣")
-                        .setCustomId("4")
-                        .setStyle(Discord.ButtonStyle.Secondary),
-
-                    new Discord.ButtonBuilder()
-                        .setEmoji("5️⃣")
-                        .setCustomId("5")
-                        .setStyle(Discord.ButtonStyle.Secondary),
-                );
-
-            let row2 = new Discord.ActionRowBuilder()
-                .addComponents(
-                    new Discord.ButtonBuilder()
-                        .setEmoji("🛑")
-                        .setLabel("Cancel")
-                        .setCustomId("cancel")
-                        .setStyle(Discord.ButtonStyle.Danger),
-                );
-
-            const results = res.tracks
-                .slice(0, max)
-                .map((track, index) => `**[#${++index}]**┆${track.title.length >= 45 ? `${track.title.slice(0, 45)}...` : track.title}`)
-                .join('\n');
-
-            client.embed({
-                title: `🔍・Search Results`,
-                desc: results,
-                fields: [
-                    {
-                        name: `❓┆Cancel search?`,
-                        value: `Press \`cancel\` to stop the search`,
-                        inline: true
-                    }
-                ],
-                components: [row, row2],
+            return client.embed({
+                title: `${client.emotes.normal.music}・${deezer.type === 'playlist' ? 'Playlist Deezer ajoutée' : 'Titre Deezer ajouté'}`,
+                desc: deezer.type === 'playlist'
+                    ? `**${playlist.name}** : ${tracks.length} titre(s) ajouté(s) à la file d’attente${tracks.length < playlist.tracks.length ? ` (${playlist.tracks.length - tracks.length} introuvable(s))` : ''}.`
+                    : `**${playlist.name}** a été ajouté à la file d’attente.`,
                 type: 'editreply'
-            }, interaction)
-
-            try {
-                i = await interaction.channel.awaitMessageComponent({ filter, max: 1, time: 30e3, componentType: Discord.ComponentType.Button, errors: ['time'] });
-            } catch (e) {
-                if (!player.queue.current) player.destroy();
-                row.components.forEach((button) => button.setDisabled(true));
-                row2.components.forEach((button) => button.setDisabled(true));
-                return client.errNormal({
-                    error: `You didn't provide a selection`,
-                    type: 'editreply',
-                    components: [row, row2]
-                }, interaction)
-            }
-
-            const first = i.customId;
-            i.message.delete();
-            i.deferUpdate();
-
-            if (first.toLowerCase() === 'cancel') {
-                if (!player.queue.current) player.destroy();
-                return interaction.channel.send('Cancelled selection.');
-            }
-
-            const index = Number(first) - 1;
-            if (index < 0 || index > max - 1) return client.errNormal({
-                error: `The number you provided too small or too big (1-${max})`,
-                type: 'editreply'
-            }, interaction)
-
-            const track = res.tracks[index];
-            player.queue.add(track);
-
-            if (!player.playing && !player.paused) {
-                player.play();
-            }
-            else {
-                client.embed({
-                    title: `${client.emotes.normal.music}・${track.title}`,
-                    url: track.uri,
-                    desc: `The song has been added to the queue!`,
-                    thumbnail: track.thumbnail,
-                    fields: [
-                        {
-                            name: `👤┆Requested By`,
-                            value: `${track.requester}`,
-                            inline: true
-                        },
-                        {
-                            name: `${client.emotes.normal.clock}┆Ends at`,
-                            value: `<t:${((Date.now() / 1000) + (track.duration / 1000)).toFixed(0)}:f>`,
-                            inline: true
-                        },
-                        {
-                            name: `🎬┆Author`,
-                            value: `${track.author}`,
-                            inline: true
-                        }
-                    ],
-                    type: 'editreply'
-                }, interaction)
-            }
+            }, interaction);
         }
+
+        const searchResult = await client.player.search(query, {
+            requestedBy: interaction.user
+        });
+        if (!searchResult.tracks.length) return client.errNormal({
+            error: `Aucun titre ni playlist n’a été trouvé.`,
+            type: 'editreply'
+        }, interaction);
+
+        const result = await client.player.play(voiceChannel, searchResult, {
+            requestedBy: interaction.user,
+            nodeOptions: queueOptions(interaction.channel)
+        });
+
+        if (searchResult.playlist) {
+            return client.embed({
+                title: `${client.emotes.normal.music}・Playlist ajoutée`,
+                desc: `**${searchResult.playlist.title}** a été ajoutée à la file d’attente (**${searchResult.tracks.length} titres**).`,
+                type: 'editreply'
+            }, interaction);
+        }
+
+        client.embed({
+            title: `${client.emotes.normal.music}・${result.track.title}`,
+            url: result.track.url,
+            desc: `Le titre a été ajouté à la file d’attente.`,
+            thumbnail: result.track.thumbnail,
+            fields: [
+                {
+                    name: `👤┆Demandé par`,
+                    value: `${result.track.requestedBy || interaction.user}`,
+                    inline: true
+                },
+                {
+                    name: `${client.emotes.normal.clock}┆Durée`,
+                    value: result.track.duration,
+                    inline: true
+                },
+                {
+                    name: `🎬┆Artiste`,
+                    value: result.track.author,
+                    inline: true
+                }
+            ],
+            type: 'editreply'
+        }, interaction);
+    } catch (error) {
+        console.error('Échec de la recherche musicale :', error);
+        return client.errNormal({
+            error: `Impossible de lire ce titre ou cette playlist. Vérifiez le lien et réessayez.`,
+            type: 'editreply'
+        }, interaction);
     }
+};
+
+function parseDeezerUrl(query) {
+    const match = query.match(/https?:\/\/(?:www\.)?deezer\.com\/(?:[a-z]{2}\/)?(playlist|track)\/(\d+)/i);
+    return match ? { type: match[1].toLowerCase(), id: match[2] } : null;
 }
 
- 
+async function loadDeezerTracks({ type, id }) {
+    const url = `https://api.deezer.com/${type}/${id}`;
+    const response = await axios.get(url, { timeout: 15000 });
+    if (response.data.error) {
+        throw new Error(`Deezer a refusé la requête : ${response.data.error.message}`);
+    }
+
+    if (type === 'track') {
+        const track = response.data;
+        return {
+            name: track.title,
+            tracks: [{ title: track.title, artist: track.artist.name }]
+        };
+    }
+
+    const tracks = [];
+    let page = response.data.tracks;
+    while (page) {
+        tracks.push(...page.data.map((track) => ({
+            title: track.title,
+            artist: track.artist.name
+        })));
+        if (!page.next) break;
+        const nextPage = await axios.get(page.next, { timeout: 15000 });
+        if (nextPage.data.error) {
+            throw new Error(`Deezer a refusé la requête : ${nextPage.data.error.message}`);
+        }
+        page = nextPage.data;
+    }
+
+    return { name: response.data.title, tracks };
+}
+
+async function findYouTubeTracks(client, tracks, requestedBy) {
+    const results = [];
+    const batchSize = 5;
+    for (let index = 0; index < tracks.length; index += batchSize) {
+        const batch = tracks.slice(index, index + batchSize);
+        const found = await Promise.all(batch.map(async (track) => {
+            const search = await client.player.search(`${track.title} ${track.artist}`, {
+                requestedBy,
+                searchEngine: QueryType.YOUTUBE_SEARCH
+            });
+            return search.tracks[0] || null;
+        }));
+        results.push(...found.filter(Boolean));
+    }
+    return results;
+}

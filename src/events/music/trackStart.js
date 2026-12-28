@@ -1,6 +1,6 @@
 const Discord = require('discord.js');
 
-module.exports = (client, player, track) => {
+module.exports = (client, queue, track) => {
     let row = new Discord.ActionRowBuilder()
         .addComponents(
             new Discord.ButtonBuilder()
@@ -24,26 +24,26 @@ module.exports = (client, player, track) => {
                 .setStyle(Discord.ButtonStyle.Secondary),
         );
 
-    const channel = client.channels.cache.get(player.textChannel);
+    const channel = queue.metadata;
 
     client.embed({
         title: `${client.emotes.normal.music}・${track.title}`,
-        url: track.uri,
-        desc: `Music started in <#${player.voiceChannel}>!`,
+        url: track.url,
+        desc: `Lecture lancée dans <#${queue.channel.id}> !`,
         thumbnail: track.thumbnail,
         fields: [
             {
-                name: `👤┆Requested By`,
-                value: `${track.requester}`,
+                name: `👤┆Demandé par`,
+                value: `${track.requestedBy || 'Inconnu'}`,
                 inline: true
             },
             {
-                name: `${client.emotes.normal.clock}┆Ends at`,
-                value: `<t:${((Date.now() / 1000) + (track.duration / 1000)).toFixed(0)}:f>`,
+                name: `${client.emotes.normal.clock}┆Fin prévue`,
+                value: `<t:${((Date.now() / 1000) + (track.durationMS / 1000)).toFixed(0)}:f>`,
                 inline: true
             },
             {
-                name: `🎬┆Author`,
+                name: `🎬┆Artiste`,
                 value: `${track.author}`,
                 inline: true
             }

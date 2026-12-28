@@ -3,6 +3,39 @@ const chalk = require('chalk');
 const { random } = require('mathjs');
 
 module.exports = async (client) => {
+    const { DefaultExtractors } = require('@discord-player/extractor');
+    const { YoutubeExtractor } = require('discord-player-youtubei');
+
+    client.player.events.on('error', (queue, error) => {
+        console.error('Erreur du lecteur audio :', error);
+        if (queue.metadata) client.errNormal({
+            error: `Une erreur est survenue pendant la lecture.`,
+        }, queue.metadata);
+    });
+
+    const loadedExtractors = await client.player.extractors.loadMulti(DefaultExtractors);
+    if (!loadedExtractors.success) {
+        throw loadedExtractors.error || new Error('Impossible de charger les sources musicales.');
+    }
+
+    const youtubeExtractor = await client.player.extractors.register(YoutubeExtractor, {
+        cookie: process.env.YOUTUBE_COOKIE
+    });
+    if (!youtubeExtractor) {
+        throw new Error('Impossible d’activer la source YouTube.');
+    }
+
+    const trackStart = require('../music/trackStart');
+    const queueEnd = require('../music/queueEnd');
+    client.player.events.on('playerStart', (queue, track) => trackStart(client, queue, track));
+    client.player.events.on('emptyQueue', (queue) => queueEnd(client, queue));
+    client.player.events.on('playerError', (queue, error, track) => {
+        console.error(`Erreur de lecture pour « ${track.title} » :`, error);
+        client.errNormal({
+            error: `La lecture de « ${track.title} » a échoué.`,
+        }, queue.metadata);
+    });
+
     const startLogs = new Discord.WebhookClient({
         id: client.webhooks.startLogs.id,
         token: client.webhooks.startLogs.token,
@@ -48,7 +81,5 @@ module.exports = async (client) => {
                 client.user.setPresence({ activities: [{ name: randomText, type: Discord.ActivityType.Playing }], status: 'online' });
             })
     }, 50000)
-
-    client.player.init(client.user.id);
 }
 
